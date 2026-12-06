@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiplomaChain</title>
+
+    <!-- Importa os estilos da interface -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho e conexão com o MetaMask -->
+    <header class="header">
+        <div class="logo">
+            <h1>DiplomaChain</h1>
+            <span>Verificação de credenciais acadêmicas</span>
+        </div>
+
+        <div class="header-actions">
+            <span id="statusConexao" class="status">
+                Desconectado
+            </span>
+
+            <button id="btnConectar">
+                Conectar MetaMask
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Apresentação do sistema -->
+        <section class="hero">
+            <span class="hero-tag">Tecnologia Blockchain</span>
+
+            <h2>Confiança em cada diploma.</h2>
+
+            <p>
+                Registro e verificação de documentos acadêmicos
+                com segurança, integridade e rastreabilidade.
+            </p>
+        </section>
+
+        <!-- Informações da carteira conectada -->
+        <section class="card">
+            <h2>Minha carteira</h2>
+
+            <div class="wallet-info">
+                <div>
+                    <span>Endereço da carteira</span>
+                    <p id="enderecoCarteira">Não conectada</p>
+                </div>
+
+                <div>
+                    <span>Perfil do usuário</span>
+                    <p id="perfilUsuario">Não identificado</p>
+                </div>
+
+                <div>
+                    <span>Rede blockchain</span>
+                    <p id="nomeRede">Não conectada</p>
+                </div>
+            </div>
+
+            <p class="helper-text">
+                As permissões são identificadas automaticamente
+                pelo contrato inteligente.
+            </p>
+        </section>
+
+        <!-- Área exclusiva do administrador -->
+        <section id="areaAdministrador" class="card" hidden>
+
+            <span class="section-tag">Administração</span>
+
+            <h2>Cadastrar instituição</h2>
+
+            <p>
+                Autorize uma instituição de ensino a registrar
+                diplomas na blockchain.
+            </p>
+
+            <label for="enderecoInstituicao">
+                Endereço da instituição
+            </label>
+
+            <input type="text" id="enderecoInstituicao" placeholder="Informe o endereço 0x..." autocomplete="off">
+
+            <button id="btnCadastrar">
+                Autorizar instituição
+            </button>
+
+        </section>
+
+        <!-- Consulta de autorização de uma instituição -->
+        <section class="card">
+
+            <span class="section-tag">Instituições</span>
+
+            <h2>Consultar instituição</h2>
+
+            <p>
+                Verifique se uma instituição está autorizada
+                a registrar diplomas.
+            </p>
+
+            <label for="enderecoConsultaInstituicao">
+                Endereço da instituição
+            </label>
+
+            <input type="text" id="enderecoConsultaInstituicao" placeholder="Informe o endereço 0x..."
+                autocomplete="off">
+
+            <button id="btnConsultarInstituicao">
+                Verificar autorização
+            </button>
+
+            <!-- Resultado da consulta de autorização -->
+            <div id="resultadoInstituicao" class="resultado" aria-live="polite" hidden>
+            </div>
+
+        </section>
+
+        <!-- Área exclusiva das instituições autorizadas -->
+        <section id="areaInstituicao" class="card" hidden>
+
+            <span class="section-tag">Área institucional</span>
+
+            <h2>Registrar diploma</h2>
+
+            <p>
+                Registre a identificação digital de um diploma
+                na blockchain.
+            </p>
+
+            <!-- O JavaScript gera o SHA-256 do PDF selecionado -->
+            <label for="arquivoRegistro">
+                Selecione o diploma em PDF
+            </label>
+
+            <input type="file" id="arquivoRegistro" accept=".pdf,application/pdf">
+
+            <label for="hashRegistro">
+                Hash SHA-256
+            </label>
+
+            <input type="text" id="hashRegistro" placeholder="Hash gerado automaticamente ou informado manualmente"
+                autocomplete="off">
+
+            <p class="helper-text">
+                Apenas o hash será registrado na blockchain.
+                O arquivo original não será enviado.
+            </p>
+
+            <button id="btnRegistrar">
+                Registrar diploma
+            </button>
+
+        </section>
+
+        <!-- Consulta disponível para todos os perfis -->
+        <section class="card">
+
+            <span class="section-tag">Verificação pública</span>
+
+            <h2>Consultar diploma</h2>
+
+            <p>
+                Verifique se o documento corresponde a um
+                diploma registrado e ativo na blockchain.
+            </p>
+
+            <label for="arquivoConsulta">
+                Selecione o diploma em PDF
+            </label>
+
+            <input type="file" id="arquivoConsulta" accept=".pdf,application/pdf">
+
+            <label for="hashConsulta">
+                Hash SHA-256
+            </label>
+
+            <input type="text" id="hashConsulta" placeholder="Hash gerado automaticamente ou informado manualmente"
+                autocomplete="off">
+
+            <button id="btnConsultar">
+                Verificar autenticidade
+            </button>
+
+            <!-- Exibe o status, instituição e data do registro -->
+            <div id="resultadoConsulta" class="resultado" aria-live="polite" hidden>
+            </div>
+
+        </section>
+
+        <!-- Revogação disponível para administrador e instituição -->
+        <section id="areaRevogacao" class="card" hidden>
+
+            <span class="section-tag">Gerenciamento de diplomas</span>
+
+            <h2>Revogar diploma</h2>
+
+            <p>
+                Invalide um diploma sem excluir seu histórico
+                da blockchain.
+            </p>
+
+            <label for="arquivoRevogacao">
+                Selecione o diploma em PDF
+            </label>
+
+            <input type="file" id="arquivoRevogacao" accept=".pdf,application/pdf">
+
+            <label for="hashRevogacao">
+                Hash SHA-256
+            </label>
+
+            <input type="text" id="hashRevogacao" placeholder="Hash gerado automaticamente ou informado manualmente"
+                autocomplete="off">
+
+            <button id="btnRevogar" class="btn-danger">
+                Revogar diploma
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- Exibe mensagens de processamento, sucesso e erro -->
+    <div id="notificacao" class="notificacao" role="status" aria-live="polite" hidden>
+    </div>
+
+    <!-- Rodapé do projeto acadêmico -->
+    <footer>
+        <p>DiplomaChain — Blockchain aplicada à educação.</p>
+        <p>Projeto acadêmico | Sistemas de Informação</p>
+    </footer>
+
+    <!-- JavaScript responsável pela integração com a blockchain -->
+    <script type="module" src="app.js"></script>
+
+</body>
+
+</html>

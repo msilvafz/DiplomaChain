@@ -1,0 +1,653 @@
+/* ==================================================
+   DIPLOMACHAIN - ESTILOS DA INTERFACE
+   ================================================== */
+
+
+/* Variáveis globais da identidade visual */
+:root {
+    --primary: #142b4b;
+    --secondary: #2563eb;
+    --secondary-hover: #1d4ed8;
+
+    --background: #f1f5f9;
+    --white: #ffffff;
+
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --border: #dbe2ea;
+
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+
+    --radius: 12px;
+    --shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+}
+
+
+/* Remove espaçamentos padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Configurações gerais da página */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+
+/* Garante que elementos sem permissão permaneçam ocultos */
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   CABEÇALHO
+   ================================================== */
+
+.header {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 20px 6%;
+}
+
+.logo h1 {
+    color: var(--primary);
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+
+/* Indicador de conexão com a blockchain */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 12px;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+
+/* Estado aplicado pelo JavaScript ao conectar a carteira */
+.status.conectado {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.status.erro {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* Botão de conexão com o MetaMask */
+#btnConectar {
+    width: auto;
+    margin: 0;
+    padding: 12px 20px;
+    white-space: nowrap;
+}
+
+
+/* ==================================================
+   CONTEÚDO PRINCIPAL
+   ================================================== */
+
+.container {
+    max-width: 1100px;
+    width: 92%;
+    margin: 32px auto;
+}
+
+
+/* Seção de apresentação do sistema */
+.hero {
+    background: linear-gradient(120deg,
+            #142b4b,
+            #1e4278);
+
+    color: var(--white);
+    border-radius: 16px;
+    padding: 45px;
+    margin-bottom: 25px;
+}
+
+.hero-tag {
+    display: inline-block;
+
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    color: #bfdbfe;
+    border-radius: 30px;
+    padding: 5px 14px;
+
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #dbeafe;
+    font-size: 16px;
+    max-width: 600px;
+}
+
+
+/* ==================================================
+   CARDS DAS FUNCIONALIDADES
+   ================================================== */
+
+.card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    padding: 28px;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    color: var(--primary);
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.card>p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+
+/* Identifica a categoria de cada funcionalidade */
+.section-tag {
+    display: inline-block;
+
+    background-color: #eff6ff;
+    color: #1d4ed8;
+
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+
+    padding: 5px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+
+/* ==================================================
+   INFORMAÇÕES DA CARTEIRA
+   ================================================== */
+
+.wallet-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.wallet-info>div {
+    background-color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.wallet-info span {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.wallet-info p {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 6px;
+
+    /* Evita que endereços longos ultrapassem o card */
+    overflow-wrap: anywhere;
+}
+
+#enderecoCarteira {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+
+/* Textos auxiliares e orientações ao usuário */
+.card .helper-text {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 12px;
+    margin-bottom: 10px;
+}
+
+
+/* ==================================================
+   CAMPOS DE ENTRADA
+   ================================================== */
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+
+    margin-top: 16px;
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background-color: #f8fafc;
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* Destaca o campo selecionado pelo usuário */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* Utiliza fonte monoespaçada para hashes */
+input[id^="hash"] {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+
+/* ==================================================
+   SELEÇÃO DE ARQUIVOS PDF
+   ================================================== */
+
+input[type="file"] {
+    border: 2px dashed #cbd5e1;
+    background-color: #f8fafc;
+    padding: 20px;
+    cursor: pointer;
+}
+
+input[type="file"]:hover {
+    border-color: var(--secondary);
+    background-color: #eff6ff;
+}
+
+
+/* Personaliza o botão de seleção do arquivo */
+input[type="file"]::file-selector-button {
+    background-color: #e0eaff;
+    color: #1d4ed8;
+
+    border: none;
+    border-radius: 6px;
+    padding: 9px 14px;
+    margin-right: 12px;
+
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* ==================================================
+   BOTÕES
+   ================================================== */
+
+button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px 20px;
+
+    background-color: var(--secondary);
+    color: var(--white);
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: background-color 0.2s,
+        transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--secondary-hover);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.99);
+}
+
+
+/* Destaque para navegação utilizando o teclado */
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+/* Impede novas operações durante uma transação */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Botão de revogação: identifica uma ação crítica */
+.btn-danger {
+    background-color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: #b91c1c;
+}
+
+
+/* ==================================================
+   RESULTADOS DAS CONSULTAS
+   ================================================== */
+
+.resultado {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+
+    background-color: #f8fafc;
+    border: 1px solid var(--border);
+
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.resultado h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.resultado p {
+    margin: 6px 0;
+}
+
+
+/* Diploma ativo ou instituição autorizada */
+.resultado.sucesso {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid var(--success);
+    color: #166534;
+}
+
+
+/* Diploma inexistente ou operação inválida */
+.resultado.erro {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid var(--danger);
+    color: #991b1b;
+}
+
+
+/* Diploma revogado ou situação de atenção */
+.resultado.aviso {
+    background-color: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--warning);
+    color: #92400e;
+}
+
+
+/* ==================================================
+   NOTIFICAÇÕES DO SISTEMA
+   ================================================== */
+
+/* Exibe mensagens durante as operações na blockchain */
+.notificacao {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+
+    width: max-content;
+    max-width: min(420px, calc(100vw - 50px));
+
+    padding: 16px 22px;
+    border-radius: 10px;
+
+    background-color: var(--primary);
+    color: var(--white);
+
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    animation: aparecer 0.25s ease;
+}
+
+.notificacao.sucesso {
+    background-color: #15803d;
+}
+
+.notificacao.erro {
+    background-color: #b91c1c;
+}
+
+.notificacao.carregando {
+    background-color: var(--primary);
+}
+
+
+/* Animação que indica processamento da operação */
+.notificacao.carregando::before {
+    content: "";
+    display: inline-block;
+
+    width: 12px;
+    height: 12px;
+
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+
+    margin-right: 10px;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================================================
+   RODAPÉ
+   ================================================== */
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+
+footer p:first-child {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE
+   ================================================== */
+
+/* Adapta a interface para tablets e celulares */
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .container {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .hero {
+        padding: 28px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .wallet-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Ajustes adicionais para telas menores */
+@media (max-width: 480px) {
+
+    .logo h1 {
+        font-size: 23px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+    }
+
+    input[type="file"] {
+        padding: 12px;
+    }
+
+    .notificacao {
+        bottom: 15px;
+        right: 15px;
+        max-width: calc(100vw - 30px);
+    }
+}
+
+
+/* Respeita a preferência por movimentos reduzidos */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
