@@ -2,18 +2,14 @@
 // Importa o Ethers.js para comunicação com a blockchain
 import { ethers } from "../node_modules/ethers/dist/ethers.min.js";
 
-
-// ==================================================
 // CONFIGURAÇÕES E VARIÁVEIS GLOBAIS
-// ==================================================
 
 // Identificador da rede local do Hardhat
 const CHAIN_ID = 31337n;
 
-// Variáveis utilizadas na conexão com a blockchain
-let provider;
-let signer;
-let contrato;
+let provider; // Permite consultar a rede
+let signer; // A conta que autoriza operações
+let contrato; // Disponibiliza as funções Solidity no JavaScript
 let contaAtual;
 
 // Controle das notificações e operações em andamento
@@ -23,10 +19,7 @@ let operacaoEmAndamento = false;
 // Atalho para localizar elementos do HTML pelo ID
 const $ = (id) => document.getElementById(id);
 
-
-// ==================================================
 // NOTIFICAÇÕES DO SISTEMA
-// ==================================================
 
 // Exibe mensagens de sucesso, carregamento ou erro
 function notificar(mensagem, tipo = "sucesso") {
@@ -46,10 +39,7 @@ function notificar(mensagem, tipo = "sucesso") {
     }
 }
 
-
-// ==================================================
 // TRATAMENTO DE ERROS
-// ==================================================
 
 // Transforma erros técnicos em mensagens compreensíveis
 function tratarErro(error) {
@@ -75,10 +65,7 @@ function tratarErro(error) {
     );
 }
 
-
-// ==================================================
 // CONTROLE DA INTERFACE
-// ==================================================
 
 // Desabilita os botões durante operações em andamento
 function bloquearBotoes(bloquear) {
@@ -118,10 +105,7 @@ function verificarConexao() {
     }
 }
 
-
-// ==================================================
 // CONEXÃO COM O METAMASK
-// ==================================================
 
 async function conectarCarteira(solicitarPermissao = true) {
 
@@ -235,9 +219,7 @@ async function conectarCarteira(solicitarPermissao = true) {
 }
 
 
-// ==================================================
 // IDENTIFICAÇÃO AUTOMÁTICA DAS PERMISSÕES
-// ==================================================
 
 async function identificarPerfil() {
     verificarConexao();
@@ -274,9 +256,7 @@ async function identificarPerfil() {
 }
 
 
-// ==================================================
 // VALIDAÇÃO DOS DADOS
-// ==================================================
 
 // Verifica se o endereço informado é válido
 function validarEndereco(endereco) {
@@ -309,9 +289,7 @@ function validarHash(hash) {
 }
 
 
-// ==================================================
 // GERAÇÃO AUTOMÁTICA DO HASH SHA-256
-// ==================================================
 
 async function gerarHashArquivo(arquivo) {
 
@@ -388,9 +366,7 @@ function configurarUpload(idArquivo, idHash) {
 }
 
 
-// ==================================================
 // EXECUÇÃO DAS TRANSAÇÕES
-// ==================================================
 
 // Centraliza o carregamento, confirmação e tratamento de erros
 async function executarTransacao(funcao, mensagemSucesso) {
@@ -439,9 +415,7 @@ async function executarTransacao(funcao, mensagemSucesso) {
 }
 
 
-// ==================================================
 // CADASTRO DE INSTITUIÇÕES
-// ==================================================
 
 async function cadastrarInstituicao() {
 
@@ -467,9 +441,7 @@ async function cadastrarInstituicao() {
 }
 
 
-// ==================================================
 // CONSULTA DE AUTORIZAÇÃO DA INSTITUIÇÃO
-// ==================================================
 
 async function consultarInstituicao() {
 
@@ -510,9 +482,7 @@ async function consultarInstituicao() {
 }
 
 
-// ==================================================
 // REGISTRO DE DIPLOMAS
-// ==================================================
 
 async function registrarDiploma() {
 
@@ -529,9 +499,7 @@ async function registrarDiploma() {
 }
 
 
-// ==================================================
 // CONSULTA DE DIPLOMAS
-// ==================================================
 
 // Cria informações de resultado sem inserir HTML externo
 function adicionarInformacao(elemento, texto) {
@@ -626,9 +594,7 @@ async function consultarDiploma() {
 }
 
 
-// ==================================================
 // REVOGAÇÃO DE DIPLOMAS
-// ==================================================
 
 async function revogarDiploma() {
 
@@ -659,9 +625,7 @@ async function revogarDiploma() {
 }
 
 
-// ==================================================
 // EVENTOS DOS BOTÕES
-// ==================================================
 
 // Relaciona cada botão do HTML à sua função JavaScript
 $("btnConectar").addEventListener("click", () => {
@@ -694,18 +658,14 @@ $("btnRevogar").addEventListener(
 );
 
 
-// ==================================================
 // EVENTOS DE SELEÇÃO DE ARQUIVOS
-// ==================================================
 
 configurarUpload("arquivoRegistro", "hashRegistro");
 configurarUpload("arquivoConsulta", "hashConsulta");
 configurarUpload("arquivoRevogacao", "hashRevogacao");
 
 
-// ==================================================
 // EVENTOS DO METAMASK
-// ==================================================
 
 if (window.ethereum) {
 
